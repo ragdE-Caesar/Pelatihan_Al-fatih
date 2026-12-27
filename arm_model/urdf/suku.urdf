@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<robot name="intern_arm">
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.9" />
+            </geometry>
+            <origin xyz="0 0 0.45" rpy="0 0 0" />
+            <material name="green">
+                <color rgba="0 1 0 1" />
+            </material>
+        </visual>
+    </link>
+
+    <link name="link_2">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.7" />
+            </geometry>
+            <origin xyz="0 0 0.35" rpy="0 0 0" />
+            <material name="yellow">
+                <color rgba="1 1 0.5 1" />
+            </material>
+        </visual>
+    </link>
+
+    <link name="link_3">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.5" />
+            </geometry>
+            <origin xyz="0 0 0.25" rpy="0 0 0" />
+            <material name="red">
+                <color rgba="1 0 0.9 1" />
+            </material>
+        </visual>
+    </link>
+
+    <link name="link_4">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.3" />
+            </geometry>
+            <origin xyz="0 0 0.15" rpy="0 0 0" />
+            <material name="blue">
+                <color rgba="0 0.5 1 1" />
+            </material>
+        </visual>
+    </link>
+
+    <link name="link_5">
+        <visual>
+            <geometry>
+                <sphere radius="0.001" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="white">
+                <color rgba="1 1 1 1" />
+            </material>
+        </visual>
+    </link>
+
+    <joint name="pinggul" type="revolute">
+        <parent link="base_link" />
+        <child link="link_2" />
+        <origin xyz="0 0 0.9" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit lower="-1.57" upper="1.57" effort="25.0" velocity="1.0" />
+    </joint>
+
+    <joint name="paha" type="revolute">
+        <parent link="link_2" />
+        <child link="link_3" />
+        <origin xyz="0 0 0.7" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+        <limit lower="-1.57" upper="1.57" effort="25.0" velocity="2.0" />
+    </joint>
+
+    <joint name="kering" type="revolute">
+        <parent link="link_3" />
+        <child link="link_4" />
+        <origin xyz="0 0 0.5" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+        <limit lower="-1.57" upper="1.57" effort="25.0" velocity="2.0" />
+    </joint>
+
+    <joint name="joint_4" type="fixed">
+        <parent link="link_4" />
+        <child link="link_5" />
+        <origin xyz="0 0 0.3" rpy="0 0 0" />
+    </joint>
+
+    <ros2_control name="control" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+
+        <joint name="pinggul">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="paha">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="kering">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="joint_4">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+
+</robot>
