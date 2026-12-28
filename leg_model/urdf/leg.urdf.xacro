@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="arm" xmlns:xacro="https://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find leg_model)/urdf/leg.description.xacro" />
+    <xacro:include filename="$(find leg_model)/urdf/leg.ros2_control.xacro" />
+
+    <xacro:leg_description />
+    <xacro:leg_ros2_control name="rossy" />
+</robot>

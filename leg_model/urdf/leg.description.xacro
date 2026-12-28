@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<robot xmlns:xacro="https://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find leg_model)/urdf/leg.materials.xacro" />
+    <xacro:include filename="$(find leg_model)/urdf/leg.property.xacro" />
+
+    <xacro:macro name="leg_description">
+
+        <link name="base_link">
+            <visual>
+                <origin xyz="0 0 ${-base_length * 0.5}" />
+                <geometry>
+                    <cylinder radius="${base_radius}" length="${base_length}" />
+                </geometry>
+                <material
+                    name="white_translucent">
+                </material>
+            </visual>
+        </link>
+
+        <link name="link_pinggul">
+            <visual>
+                <origin xyz="${pinggul_length * 0.5} 0 0" rpy="0 ${pi * 0.5} 0" />
+                <geometry>
+                    <cylinder radius="${pinggul_radius}" length="${pinggul_length}" />
+                </geometry>
+                <material
+                    name="Charcoal">
+                </material>
+            </visual>
+        </link>
+
+        <link name="link_paha">
+            <visual>
+                <origin xyz="${paha_length * 0.5} 0 0" rpy="0 ${pi * 0.5} 0" />
+                <geometry>
+                    <cylinder radius="${paha_radius}" length="${paha_length}" />
+                </geometry>
+                <material
+                    name="Silver">
+                </material>
+            </visual>
+        </link>
+
+        <link name="link_kering">
+            <visual>
+                <origin xyz="0 0 ${-kering_length * 0.5}" />
+                <geometry>
+                    <cylinder radius="${kering_radius}" length="${kering_length}" />
+                </geometry>
+                <material
+                    name="Gold">
+                </material>
+            </visual>
+        </link>
+
+        <link name="link_ujung" />
+
+        <joint name="joint_pinggul" type="revolute">
+            <parent link="base_link" />
+            <child link="link_pinggul" />
+            <origin xyz="0 0 ${-base_length}" rpy="0 0 0" />
+            <axis xyz="0 0 1" />
+            <limit lower="${-pi * 0.25}" upper="${pi * 0.25}" effort="100" velocity="1.0" />
+        </joint>
+
+        <joint name="joint_paha" type="revolute">
+            <parent link="link_pinggul" />
+            <child link="link_paha" />
+            <origin xyz="${pinggul_length} 0 0" rpy="0 0 0" />
+            <axis xyz="0 -1 0" />
+            <limit lower="${-pi * 0.25}" upper="0.0" effort="100" velocity="1.0" />
+        </joint>
+
+        <joint name="joint_kering" type="revolute">
+            <parent link="link_paha" />
+            <child link="link_kering" />
+            <origin xyz="${paha_length} 0 0" rpy="0 0 0" />
+            <axis xyz="0 -1 0" />
+            <limit lower="${-pi * 0.25}" upper="${pi * 0.25}" effort="100" velocity="1.0" />
+        </joint>
+
+        <joint name="joint_ujung" type="fixed">
+            <parent link="link_kering" />
+            <child link="link_ujung" />
+            <origin xyz="0 0 ${-kering_length}" rpy="0 0 0" />
+        </joint>
+
+    </xacro:macro>
+
+</robot>

@@ -50,6 +50,15 @@
     </link>
 
     <link name="link_5">
+        <visual>
+            <geometry>
+                <sphere radius="0.001" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="white">
+                <color rgba="1 1 1 1" />
+            </material>
+        </visual>
     </link>
 
     <joint name="pinggul" type="revolute">
@@ -98,6 +107,11 @@
         </joint>
 
         <joint name="kering">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="joint_4">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>

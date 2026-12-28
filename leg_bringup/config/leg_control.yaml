@@ -1,0 +1,23 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50 # Dlm Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# Harus sejajar (rata kiri) dengan controller_manager
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - joint_pinggul
+      - joint_paha
+      - joint_kering
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position

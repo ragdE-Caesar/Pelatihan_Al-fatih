@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="https://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="leg_ros2_control" params="name">
+
+        <ros2_control name="leg_ros2_control" type="system">
+
+            <hardware>
+                <plugin>mock_components/GenericSystem</plugin>
+            </hardware>
+
+            <joint name="joint_pinggul">
+                <command_interface name="position" />
+                <state_interface name="position" />
+            </joint>
+            <joint name="joint_paha">
+                <command_interface name="position" />
+                <state_interface name="position" />
+            </joint>
+            <joint name="joint_kering">
+                <command_interface name="position" />
+                <state_interface name="position" />
+            </joint>
+
+        </ros2_control>
+
+    </xacro:macro>
+
+</robot>
