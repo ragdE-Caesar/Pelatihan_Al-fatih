@@ -11,7 +11,6 @@ def generate_launch_description():
     
     # Mencari lokasi lengkap file suku.urdf
     urdf_path = os.path.join(get_package_share_directory(pkg_name), file_subpath)
-    rviz_config_path = os.path.join(pkg_share, 'rviz', 'display.rviz')
     
     # Membaca isi file suku.urdf secara langsung
     with open(urdf_path, 'r') as infp:
