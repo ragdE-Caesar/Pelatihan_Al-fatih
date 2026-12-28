@@ -84,8 +84,7 @@ class InverseKinematicsNode(Node):
             rounded = tuple(round(a, 3) for a in angles)
             if rounded != self.last_angles:
                 self.last_angles = rounded
-                print(f'\rPinggul: {angles[0]:.3f}, Paha: {angles[1]:.3f}, Kering: {angles[2]:.3f}', end = ' ')
-                flush=True
+                print(f'\rPinggul: {angles[0]:.3f}, Paha: {angles[1]:.3f}, Kering: {angles[2]:.3f}', end = ' ', flush=True)
 
         except Exception as e:
             self.get_logger().warn(f'Gagal mendapatkan transformasi: {e}')
