@@ -1,6 +1,5 @@
 import numpy as np
 
-
 def Bezier(p0, p1, p2, p3, N):
     t = np.linspace(0, 1, N)[:, None]
 
