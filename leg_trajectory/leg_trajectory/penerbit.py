@@ -29,7 +29,7 @@ class TrajectoryPublisher(Node):
 
         point_count = 100
         self.bezier_points = Bezier(p0, p1, p2, p3, point_count)
-        self.point_index = 1
+        self.point_index = 0
         self.direction = 1
 
         self.get_logger().info('Trajectory Publisher Node has been started.')
@@ -49,7 +49,7 @@ class TrajectoryPublisher(Node):
         msg.data = [q_pinggul, q_paha, q_kering]
         self.publisher.publish(msg)
 
-        self.point_index = (self.point_index) % len(self.bezier_points)
+        self.point_index = (self.point_index + 1) % len(self.bezier_points)
         self.point_index += self.direction
         if self.point_index == len(self.bezier_points) - 1:
             self.direction = -1
